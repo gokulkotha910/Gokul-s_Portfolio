@@ -8,34 +8,40 @@ import { Component } from '@angular/core';
 export class SkillsComponent {
   skillCategories = [
     {
-      title: 'Angular Ecosystem',
-      icon: 'cube',
-      color: 'red',
-      skills: ['Angular 16', 'Angular Material', 'RxJS', 'NgRx', 'TypeScript']
-    },
-    {
-      title: 'Frontend Fundamentals',
+      title: 'Frontend Development',
       icon: 'code',
-      color: 'blue',
-      skills: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap']
+      color: 'red',
+      skills: ['Angular 16', 'Angular Material', 'TypeScript', 'HTML5', 'CSS3', 'Component-Based Architecture', 'Responsive & Adaptive UI']
     },
     {
-      title: 'Backend Integration',
+      title: 'State Management',
+      icon: 'layer-group',
+      color: 'blue',
+      skills: ['NgRx Store', 'NgRx Effects', 'RxJS', 'Reactive Programming', 'Observables']
+    },
+    {
+      title: 'API Integration',
       icon: 'server',
       color: 'emerald',
-      skills: ['REST APIs', 'FastAPI', 'Node.js']
+      skills: ['REST APIs', 'FastAPI Services', 'JSON Data Binding']
     },
     {
       title: 'Databases',
       icon: 'database',
       color: 'orange',
-      skills: ['SQL Server', 'MongoDB']
+      skills: ['SQL Server']
     },
     {
-      title: 'Tools & DevOps',
-      icon: 'cog',
+      title: 'Development Tools',
+      icon: 'tools',
       color: 'slate',
-      skills: ['GitHub', 'Postman', 'SSMS', 'Visual Studio', 'Power BI']
+      skills: ['GitHub', 'Postman', 'SSMS', 'Visual Studio', 'VS Code']
+    },
+    {
+      title: 'Reporting & Visualization',
+      icon: 'chart-bar',
+      color: 'purple',
+      skills: ['Power BI', 'Geospatial / GIS Dashboards']
     }
   ];
 }

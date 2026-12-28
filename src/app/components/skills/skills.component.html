@@ -1,7 +1,7 @@
 <div class="skills-section container">
 
   <div class="section-header mb-5">
-    <h2 class="section-title">Technical Arsenal</h2>
+    <h2 class="section-title">Technical Skills</h2>
     <div class="title-line"></div>
   </div>
 
@@ -15,7 +15,8 @@
             'glow-blue': category.color === 'blue',
             'glow-green': category.color === 'emerald',
             'glow-orange': category.color === 'orange',
-            'glow-slate': category.color === 'slate'
+            'glow-slate': category.color === 'slate',
+            'glow-purple': category.color === 'purple'
           }">
         </div>
 
@@ -26,9 +27,10 @@
               'icon-blue': category.color === 'blue',
               'icon-green': category.color === 'emerald',
               'icon-orange': category.color === 'orange',
-              'icon-slate': category.color === 'slate'
+              'icon-slate': category.color === 'slate',
+              'icon-purple': category.color === 'purple'
             }">
-            <i class="fas fa-bolt"></i>
+            <i class="fas" [ngClass]="'fa-' + category.icon" aria-hidden="true"></i>
           </div>
 
           <h3>

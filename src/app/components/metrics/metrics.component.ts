@@ -1,53 +1,59 @@
-import { Component, OnInit, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
+import { MEES_CLIENTS, PORTFOLIO_PROJECTS } from '../projects/project-data';
 
 @Component({
   selector: 'app-metrics',
   templateUrl: './metrics.component.html',
   styleUrls: ['./metrics.component.scss']
 })
-export class MetricsComponent implements OnInit, AfterViewInit {
-  yearsExperience = 0;
-  enterpriseModules = 0;
-  featuresDelivered = 0;
-  industryDomains = 0;
-  
-  hasAnimated = false;
+export class MetricsComponent implements AfterViewInit, OnDestroy {
+  metrics = [
+    { value: 0, target: 5, label: 'Years of Experience', color: 'blue' },
+    { value: 0, target: PORTFOLIO_PROJECTS.length, label: 'Featured Projects', color: 'indigo' },
+    { value: 0, target: MEES_CLIENTS.length, label: 'MeeS Enterprise Clients', color: 'purple' },
+    { value: 0, target: 2, label: 'Companies Worked With', color: 'cyan' }
+  ];
+  private observer?: IntersectionObserver;
+  private animationFrame?: number;
 
   constructor(private el: ElementRef) {}
 
-  ngOnInit(): void {}
-
-  ngAfterViewInit() {
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !this.hasAnimated) {
+  ngAfterViewInit(): void {
+    if (typeof IntersectionObserver === 'undefined' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Defer the update until after the initial Angular change-detection pass.
+      this.animationFrame = window.requestAnimationFrame(() => this.showTotals());
+      return;
+    }
+    this.observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        this.observer?.disconnect();
         this.animateCounters();
-        this.hasAnimated = true;
       }
-    }, { threshold: 0.3 });
-    
-    observer.observe(this.el.nativeElement);
+    }, { threshold: 0.15 });
+    this.observer.observe(this.el.nativeElement);
   }
 
-  animateCounters() {
-    this.animateValue('yearsExperience', 0, 4.5, 1500);
-    this.animateValue('enterpriseModules', 0, 20, 2000);
-    this.animateValue('featuresDelivered', 0, 100, 2500);
-    this.animateValue('industryDomains', 0, 5, 1500);
+  private showTotals(): void {
+    this.metrics.forEach(metric => metric.value = metric.target);
   }
 
-  animateValue(prop: 'yearsExperience' | 'enterpriseModules' | 'featuresDelivered' | 'industryDomains', start: number, end: number, duration: number) {
-    let startTimestamp: number | null = null;
-    const step = (timestamp: number) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      
-      const easeProgress = 1 - Math.pow(1 - progress, 4);
-      
-      this[prop] = Math.floor(easeProgress * (end - start) + start);
-      if (progress < 1) {
-        window.requestAnimationFrame(step);
-      }
+  private animateCounters(): void {
+    let start: number | undefined;
+    const duration = 1400;
+    const step = (time: number) => {
+      if (start === undefined) start = time;
+      const progress = Math.min((time - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      this.metrics.forEach(metric => metric.value = Math.floor(metric.target * eased));
+      if (progress < 1) this.animationFrame = window.requestAnimationFrame(step);
+      else this.showTotals();
     };
-    window.requestAnimationFrame(step);
+    this.animationFrame = window.requestAnimationFrame(step);
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+    if (this.animationFrame !== undefined) window.cancelAnimationFrame(this.animationFrame);
   }
 }

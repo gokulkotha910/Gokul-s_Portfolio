@@ -1,7 +1,7 @@
 <div class="project-modal">
 
   <!-- Close Button -->
-  <button type="button" class="close-btn" (click)="close()">
+  <button type="button" class="close-btn" (click)="close()" aria-label="Close project details">
     <i class="fas fa-times"></i>
   </button>
 
@@ -42,68 +42,17 @@
       </p>
     </section>
 
-    <!-- Business Problem -->
-    <section class="content-section">
-      <h3 class="section-title">
-        <i class="fas fa-exclamation-circle text-warning"></i>
-        Business Problem
-      </h3>
-
-      <p class="section-text">
-        The enterprise required a robust, scalable system to replace legacy
-        infrastructure while ensuring high security, real-time data flow,
-        and 99.9% uptime. The challenge was maintaining a unified codebase
-        while catering to diverse client requirements.
-      </p>
-    </section>
-
-    <!-- Architecture -->
+    <!-- Project-specific responsibilities -->
     <section class="content-section">
       <h3 class="section-title">
         <i class="fas fa-project-diagram text-purple"></i>
-        Architecture & Solution
-      </h3>
-
-      <p class="section-text">
-        Engineered a multi-tenant architecture using Angular 16 and NgRx
-        for isolated, scalable state management. Built real-time reactive
-        streams with RxJS to handle dynamic dashboard configurations and
-        complex data visualizations.
-      </p>
-    </section>
-
-    <!-- Impact -->
-    <section class="content-section">
-      <h3 class="section-title">
-        <i class="fas fa-chart-line text-success"></i>
-        Impact & Results
+        My Contributions
       </h3>
 
       <div class="impact-list">
-        <div class="impact-card">
-          <i class="fas fa-check-circle text-success"></i>
-
-          <span>
-            Reduced load times by 40% through lazy loading and RxJS
-            optimizations.
-          </span>
-        </div>
-
-        <div class="impact-card">
-          <i class="fas fa-check-circle text-success"></i>
-
-          <span>
-            Centralized codebase saving 200+ developer hours per quarter.
-          </span>
-        </div>
-
-        <div class="impact-card">
-          <i class="fas fa-check-circle text-success"></i>
-
-          <span>
-            Delivered 100% security compliance for enterprise banking
-            standards.
-          </span>
+        <div class="impact-card" *ngFor="let contribution of data.contributions">
+          <i class="fas fa-check-circle text-success" aria-hidden="true"></i>
+          <span>{{ contribution }}</span>
         </div>
       </div>
     </section>

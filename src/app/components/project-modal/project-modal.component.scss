@@ -148,3 +148,38 @@
         font-size: 16px;
     }
 }
+.project-modal .project-type {
+    padding-right: 48px;
+}
+
+.project-modal .project-title {
+    overflow-wrap: anywhere;
+}
+
+.project-modal .content-section:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+    .modal-content-wrapper {
+        padding: 24px;
+    }
+
+    .close-btn {
+        top: 14px;
+        right: 14px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .project-title {
+        font-size: 28px;
+        padding-right: 0;
+    }
+
+    .impact-card {
+        align-items: flex-start;
+        font-size: 15px;
+        padding: 14px;
+    }
+}

@@ -6,8 +6,11 @@
   </div>
 
   <div class="row g-4">
-    <div *ngFor="let project of projects; let i = index" class="col-md-6 col-lg-4">
-      <div class="project-card h-100" (click)="openProjectModal(project)">
+    <div *ngFor="let project of projects" class="col-md-6 col-lg-4">
+      <div class="project-card h-100" (click)="openProjectModal(project)" role="button" tabindex="0"
+        [attr.aria-label]="'View details for ' + project.name"
+        (keydown.enter)="openProjectModal(project)"
+        (keydown.space)="$event.preventDefault(); openProjectModal(project)">
         <div class="card-content">
 
           <div class="project-type" [ngClass]="{
@@ -36,6 +39,7 @@
               {{ tech }}
             </span>
           </div>
+          <span class="project-details-link">View project details <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
         </div>
 
       </div>

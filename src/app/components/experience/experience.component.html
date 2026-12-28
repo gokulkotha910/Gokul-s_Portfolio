@@ -6,109 +6,33 @@
   </div>
 
   <div class="timeline-container">
-    <!-- Timeline Line -->
     <div class="timeline-line"></div>
 
-    <!-- TRST01 -->
-    <div class="timeline-item left-item">
-      <div class="row align-items-center">
-        <div class="col-lg-5 text-lg-end position-relative">
-          <div class="timeline-dot blue-dot"></div>
+    <div *ngFor="let job of experience; let index = index"
+      class="timeline-item"
+      [ngClass]="index % 2 === 0 ? 'left-item' : 'right-item'">
+      <div class="row align-items-center" [class.flex-lg-row-reverse]="index % 2 !== 0">
+        <div class="col-lg-5 position-relative" [class.text-lg-end]="index % 2 === 0">
+          <div class="timeline-dot" [ngClass]="job.color + '-dot'"></div>
 
-          <h3 class="job-title blue-hover">
-            Software Developer
-          </h3>
-
-          <h4 class="company-name blue-text">
-            Trayambhu Tech Solutions (TRST01)
-          </h4>
-
-          <p class="job-duration">
-            Dec 2024 – Present
-          </p>
+          <h3 class="job-title" [ngClass]="job.color + '-hover'">{{ job.role }}</h3>
+          <h4 class="company-name" [ngClass]="job.color + '-text'">{{ job.company }}</h4>
+          <p class="job-duration">{{ job.duration }}</p>
         </div>
 
         <div class="col-lg-2"></div>
 
         <div class="col-lg-5">
-          <div class="experience-card blue-card">
+          <div class="experience-card" [ngClass]="job.color + '-card'">
+            <p class="experience-description">{{ job.description }}</p>
 
-            <p class="experience-description">
-              Currently working on enterprise web platforms focused on
-              geospatial intelligence, analytics, and client-specific
-              solutions.
-            </p>
+            <ul class="responsibility-list">
+              <li *ngFor="let responsibility of job.responsibilities">{{ responsibility }}</li>
+            </ul>
 
             <div class="tag-container">
-              <span class="skill-tag blue-tag">
-                Frontend Architecture
-              </span>
-
-              <span class="skill-tag blue-tag">
-                Angular Material
-              </span>
-
-              <span class="skill-tag blue-tag">
-                FastAPI
-              </span>
-
-              <span class="skill-tag blue-tag">
-                GIS Visualization
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Infosys -->
-
-    <div class="timeline-item right-item">
-      <div class="row align-items-center flex-lg-row-reverse">
-        <div class="col-lg-5 position-relative">
-          <div class="timeline-dot purple-dot"></div>
-
-          <h3 class="job-title purple-hover">
-            Systems Engineer
-          </h3>
-
-          <h4 class="company-name purple-text">
-            Infosys Limited
-          </h4>
-
-          <p class="job-duration">
-            Nov 2021 – Nov 2024
-          </p>
-
-        </div>
-
-        <div class="col-lg-2"></div>
-
-        <div class="col-lg-5 text-lg-end">
-          <div class="experience-card purple-card">
-
-            <p class="experience-description">
-              Delivered enterprise-grade applications for international
-              clients across banking and mortgage domains. Focus on secure
-              authentication and code optimization.
-            </p>
-
-            <div class="tag-container justify-content-lg-end">
-              <span class="skill-tag purple-tag">
-                UI Architecture
-              </span>
-
-              <span class="skill-tag purple-tag">
-                Banking Domains
-              </span>
-
-              <span class="skill-tag purple-tag">
-                Component Libraries
-              </span>
-
-              <span class="skill-tag purple-tag">
-                Security
+              <span *ngFor="let skill of job.skills" class="skill-tag" [ngClass]="job.color + '-tag'">
+                {{ skill }}
               </span>
             </div>
           </div>
